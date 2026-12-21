@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="profitCenterVHDialog"
+        title="Select Profit Center"
+        search="onProfitCenterVHSearch"
+        confirm="onProfitCenterVHConfirm"
+        cancel="onProfitCenterVHClose"
+        noDataText="Please select a Company Code first"
+        growingThreshold="50"
+        rememberSelections="false"
+    >
+        <StandardListItem id="_IDGenStandardListItem1"
+            title="{ProfitCenter}"
+            description="{Department}"
+            info="{ControllingArea}"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

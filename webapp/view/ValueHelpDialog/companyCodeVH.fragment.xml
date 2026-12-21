@@ -1,0 +1,21 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="companyCodeVHDialog"
+        title="Select Company Code"
+        search="onCompanyCodeVHSearch"
+        confirm="onCompanyCodeVHConfirm"
+        cancel="onCompanyCodeVHClose"
+        noDataText="No Company Codes Found"
+        growingThreshold="50"
+        rememberSelections="false"
+    >
+        <StandardListItem id="_IDGenStandardListItem"
+            title="{CompanyCode}"
+            description="{CompanyCodeName}"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

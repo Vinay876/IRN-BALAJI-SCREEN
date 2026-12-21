@@ -1,0 +1,22 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="plantVHDialog"
+        title="Select Plant"
+        search="onPlantVHSearch"
+        confirm="onPlantVHConfirm"
+        cancel="onPlantVHClose"
+        noDataText="No Plants Found"
+        growingThreshold="50"
+        rememberSelections="false"
+    >
+        <StandardListItem id="_IDGenStandardListItem2"
+            title="{Plant}"
+            description="{PlantName}"
+            info="{CompanyCode}"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

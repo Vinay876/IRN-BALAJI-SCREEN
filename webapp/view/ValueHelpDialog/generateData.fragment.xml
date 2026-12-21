@@ -1,0 +1,80 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog
+        id="generateDataDialog"
+        title="Generate Data"
+        contentWidth="480px"
+        resizable="true"
+        draggable="true"
+    >
+        <content>
+            <f:SimpleForm
+                id="generateDataForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+            >
+                <f:content>
+
+                    <core:Title id="_IDGenTitle5" text="Filter Parameters" />
+
+                    <Label id="_IDGenLabel11" text="Plant" required="true" />
+                    <Input
+                        id="gdPlant"
+                        type="Text"
+                        placeholder="e.g. 1001"
+                        maxLength="4"
+                        showValueHelp="true"
+                        valueHelpRequest="onPlantValueHelp"
+                    />
+
+                    <Label id="_IDGenLabel12" text="Billing Date From" required="true" />
+                    <DatePicker
+                        id="gdDateFrom"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"
+                        placeholder="DD-MM-YYYY"
+                        change="onGdDateFromChange"
+                    />
+
+                    <Label id="_IDGenLabel13" text="Billing Date To" required="true" />
+                    <DatePicker
+                        id="gdDateTo"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"
+                        placeholder="DD-MM-YYYY"
+                        change="onGdDateToChange"
+                    />
+
+                </f:content>
+            </f:SimpleForm>
+        </content>
+
+        <beginButton>
+            <Button
+                id="gdFetchBtn"
+                text="Fetch Data"
+                type="Emphasized"
+                icon="sap-icon://search"
+                press="onFetchGenerateData"
+            />
+        </beginButton>
+        <endButton>
+            <Button
+                id="gdCloseBtn"
+                text="Close"
+                icon="sap-icon://decline"
+                press="onCloseGenerateDataDialog"
+            />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

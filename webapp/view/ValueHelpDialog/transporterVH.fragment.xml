@@ -1,0 +1,23 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <SelectDialog
+        id="transporterVHDialog"
+        title="Select Transporter"
+        search="onTransporterVHSearch"
+        confirm="onTransporterVHConfirm"
+        cancel="onTransporterVHClose"
+        noDataText="No Transporters Found"
+        growingThreshold="50"
+        rememberSelections="false"
+    >
+        <StandardListItem id="_IDGenStandardListItem3"
+            title="{SupplierName}"
+            description="{Supplier}"
+            info="{TaxNumber3}"
+            infoState="None"
+            type="Active"
+        />
+    </SelectDialog>
+</core:FragmentDefinition>

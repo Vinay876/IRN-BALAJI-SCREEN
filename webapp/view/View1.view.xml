@@ -1,0 +1,155 @@
+<mvc:View
+    controllerName="zirn.controller.View1"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    height="100%"
+>
+    <VBox
+        id="_IDGenVBox"
+        fitContainer="true"
+    >
+        <smartFilterBar:SmartFilterBar
+            id="_IDGenSmartFilterBar"
+            entitySet="ZCDS_IRN"
+            persistencyKey="SmartFilter_Explored"
+        >
+            <smartFilterBar:controlConfiguration>
+                <smartFilterBar:ControlConfiguration
+                    id="_IDGenControlConfiguration1"
+                    key="BillingDocNo"
+                    label="Billing Document"
+                    visibleInAdvancedArea="true"
+                />
+                <smartFilterBar:ControlConfiguration
+                    id="_IDGenControlConfiguration"
+                    key="BillingDate"
+                    label="Billing Date"
+                    mandatory="mandatory"
+                    visibleInAdvancedArea="true"
+                />
+                <smartFilterBar:ControlConfiguration
+                    id="_IDGenControlConfiguration2"
+                    key="SoldToParty"
+                    label="Sold-to Party"
+                    visibleInAdvancedArea="true"
+                />
+            </smartFilterBar:controlConfiguration>
+        </smartFilterBar:SmartFilterBar>
+        <smartTable:SmartTable
+            id="_IDGenSmartTable"
+            entitySet="ZCDS_IRN"
+            tableType="Table"
+            header="IRN"
+            editTogglable="false"
+            enableAutoBinding="true"
+            app:useSmartToggle="true"
+            showFullScreenButton="true"
+            beforeRebindTable="onBeforeRebindTable"
+            class="sapUiResponsiveContentPadding"
+            persistencyKey="SmartTableAnalytical_Explored"
+            smartFilterId="_IDGenSmartFilterBar"
+            useVariantManagement="false"
+            initiallyVisibleFields="CompanyCode,BillingDocNo,BillingDocumentType,BillingDate,FiscalYear,SoldToParty,PayerParty,SalesOrganization,VatRegistrationCountry,CustomerGstin,TransactionCurrency,TotalNetValue,TotalGstAmount,TotalInvoiceValue,TotalGrossWeight,ItemWeightUnit,OverallBillingStatus,TransporterGstin,TransporterName,VehicleNum,TransportMode,Distance,GrNo,GrDate,ContainerNo,LineSealNo,CustomSealNo,TransStatus,IrnNo,AckNo,AckDate,IrnStatus,IrnCancelDate,IrnCancelReason,IrnCancelRemark,SignedInvoice,SignedQrCode,IrnCreatedBy,EwayBillNo,EwayDate,EwayValidDate,EwayStatus,EwayCancelDate,EwbCancelReason,EwayCreatedBy,CreatedBy,CreatedAt,LastChangedBy,LastChangedAt,LocalLastChangedAt"
+        >
+            <table:Table
+                id="_IDGenTable"
+                enableSelectAll="true"
+                selectionMode="Single"
+                selectionBehavior="Row"
+                rowSelectionChange="onSelectionChange"
+            />
+
+            <smartTable:customToolbar>
+                <OverflowToolbar id="_IDGenOverflowToolbar2">
+                    <ToolbarSpacer id="_IDGenToolbarSpacer1" />
+
+                    <Button
+                        id="_IDEdittable1"
+                        text="Transport Details"
+                        press="openDialog"
+                        enabled="true"
+                    />
+
+                    <MenuButton
+                        id="_IDGenMenuButton1"
+                        text="Actions"
+                        icon="sap-icon://action"
+                        enabled="true"
+                    >
+                        <menu>
+                            <Menu id="_IDGenMenu">
+                                <MenuItem
+                                    id="_IDGenMenuItem"
+                                    text="IRN"
+                                    icon="sap-icon://document"
+                                    press="onClickIRN"
+                                />
+                                <MenuItem
+                                    id="_IDGenMenuItem1"
+                                    text="EwayBill"
+                                    icon="sap-icon://shipping-status"
+                                    press="onClickEwayBill"
+                                />
+                                <MenuItem
+                                    id="_IDGenMenuItem10"
+                                    text="Cancel IRN"
+                                    icon="sap-icon://cancel"
+                                    press="onClickIRNCancleOpen"
+                                />
+                                <MenuItem
+                                    id="_IDGenMenuItem9"
+                                    text="Cancel EwayBill"
+                                    icon="sap-icon://cancel"
+                                    press="onClickEWBCancleOpen"
+                                />
+                                <MenuItem
+                                    id="_IDGenMenuItem12"
+                                    text="Generate JSON"
+                                    icon="sap-icon://group-2"
+                                >
+                                    <items>
+                                        <MenuItem
+                                            id="_IDGenMenuItem13"
+                                            text="IRN"
+                                            icon="sap-icon://detail-more"
+                                            press="onClickIRNJSON"
+                                        />
+
+                                        <MenuItem
+                                            id="_IDGenMenuItem17"
+                                            text="Eway Bill"
+                                            icon="sap-icon://detail-more"
+                                            press="onClickEWBJSON"
+                                        />
+                                    </items>
+                                </MenuItem>
+                            </Menu>
+                        </menu>
+                    </MenuButton>
+                    <Button
+                        id="_IDGenButton2"
+                        text="Generate Data"
+                        press="onClickGenerateData"
+                        enabled="true"
+                    />
+                </OverflowToolbar>
+            </smartTable:customToolbar>
+
+            <smartTable:layoutData>
+                <FlexItemData
+                    id="_IDGenFlexItemData"
+                    growFactor="1"
+                    baseSize="0%"
+                />
+            </smartTable:layoutData>
+        </smartTable:SmartTable>
+    </VBox>
+</mvc:View>
